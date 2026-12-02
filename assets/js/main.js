@@ -242,6 +242,9 @@
 
   /* reveal */
   var els = document.querySelectorAll(".reveal");
+  function revealAll() {
+    for (var i = 0; i < els.length; i++) els[i].classList.add("is-in");
+  }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -252,7 +255,8 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     for (var r = 0; r < els.length; r++) io.observe(els[r]);
+    window.setTimeout(revealAll, 2500);
   } else {
-    for (var r2 = 0; r2 < els.length; r2++) els[r2].classList.add("is-in");
+    revealAll();
   }
 })();
