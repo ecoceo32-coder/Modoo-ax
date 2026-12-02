@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ecoceo32-coder.github.io/modoo-ax/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/hero-factory.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/vision-qc.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/logistics-amr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/predictive-maint.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/training-bilingual.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ecoceo32-coder.github.io/modoo-ax/assets/img/academy-seminar.jpg</image:loc></image:image>
+  </url>
+</urlset>
