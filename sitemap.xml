@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://modooax.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://modooax.com/assets/img/hero-factory.jpg</image:loc></image:image>
@@ -11,5 +11,11 @@
     <image:image><image:loc>https://modooax.com/assets/img/predictive-maint.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/training-bilingual.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/academy-seminar.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://modooax.com/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
