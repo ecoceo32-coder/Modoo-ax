@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="모두의 제조 AX">
+<defs><linearGradient id="mx-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1657d6"/><stop offset="1" stop-color="#0d8a7f"/></linearGradient></defs>
+<g transform="translate(0 0) scale(1.0)">
+  <rect width="64" height="64" rx="18" fill="url(#mx-g)"/>
+  <path d="M32.00 13.00 L48.45 22.50 L48.45 41.50 L32.00 51.00 L15.55 41.50 L15.55 22.50 Z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M32 21.5 C34.25 29.75 34.25 29.75 42.5 32 C34.25 34.25 34.25 34.25 32 42.5 C29.75 34.25 29.75 34.25 21.5 32 C29.75 29.75 29.75 29.75 32 21.5 Z" fill="#fff"/>
+  <circle cx="50.5" cy="13.5" r="3" fill="#fff" opacity=".9"/>
+</g>
+</svg>
