@@ -240,56 +240,116 @@
     });
   }
 
-  /* forms — formsubmit.co AJAX */
+  /* forms — Formspree AJAX (2026-12-10 · FormSubmit Cloudflare 장애로 교체) */
+  function sendForm(form) {
+    var status = form.querySelector(".form-status");
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn ? btn.textContent : "";
+    var endpoint = form.getAttribute("action") || "";
+
+    if (status) { status.textContent = "보내는 중입니다."; status.className = "form-status"; }
+    if (btn) { btn.disabled = true; btn.textContent = "전송 중"; }
+
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(form)
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok, json: json }; });
+      })
+      .then(function (r) {
+        if (r.ok) {
+          if (status) {
+            status.textContent = form.getAttribute("data-success") || "신청이 접수되었습니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.";
+            status.className = "form-status ok";
+          }
+          form.reset();
+          var summary = document.getElementById("d-summary");
+          if (form.id === "panel-demo" && summary) summary.value = "";
+          return true;
+        }
+        var message = "";
+        if (r.json && r.json.errors && r.json.errors.length) {
+          message = r.json.errors.map(function (e) { return e.message; }).join(" ");
+        }
+        throw new Error(message || "failed");
+      })
+      .catch(function () {
+        if (status) {
+          status.innerHTML = "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내주시거나 010-3306-4218 로 연락 주세요.";
+          status.className = "form-status err";
+        }
+        return false;
+      })
+      .then(function (sent) {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        return sent;
+      });
+  }
+
   var forms = document.querySelectorAll("form.panel");
   for (var f = 0; f < forms.length; f++) {
     forms[f].addEventListener("submit", function (e) {
       e.preventDefault();
-      var form = this;
-      var status = form.querySelector(".form-status");
-      var btn = form.querySelector('button[type="submit"]');
-      var payload = {};
-      new FormData(form).forEach(function (value, key) {
-        payload[key] = value;
-      });
-      payload._subject = "[모두의 제조 AX] " + (form.getAttribute("data-kind") || "신청");
-      payload._template = "table";
-      payload._captcha = "false";
-
-      status.textContent = "보내는 중입니다.";
-      status.className = "form-status";
-      if (btn) { btn.disabled = true; btn.textContent = "전송 중"; }
-
-      fetch("https://formsubmit.co/ajax/ecoceo32@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok, json: json }; }); })
-        .then(function (r) {
-          if (r.ok && String(r.json.success) === "true") {
-            status.textContent = "신청이 접수되었습니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.";
-            status.className = "form-status ok";
-            form.reset();
-            if (form.id === "panel-demo") {
-              var summary = document.getElementById("d-summary");
-              if (summary) summary.value = "";
-            }
-          } else {
-            throw new Error(r.json.message || "failed");
-          }
-        })
-        .catch(function () {
-          status.innerHTML = "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내주시거나 010-3306-4218 로 연락 주세요.";
-          status.className = "form-status err";
-        })
-        .then(function () {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = form.getAttribute("data-kind") === "장비 파트너 등록" ? "파트너 등록 신청하기" : "무료 진단 신청하기";
-          }
-        });
+      sendForm(this);
     });
+  }
+
+  /* 무료 진단 방문 신청 모달 */
+  var modal = document.getElementById("visitModal");
+  if (modal) {
+    var dialog = modal.querySelector(".visit-modal__dialog");
+    var visitForm = document.getElementById("visitForm");
+    var lastFocus = null;
+
+    var openModal = function (e) {
+      if (e) e.preventDefault();
+      lastFocus = document.activeElement;
+      var pageField = visitForm ? visitForm.querySelector("[data-page-field]") : null;
+      if (pageField) pageField.value = location.origin + location.pathname;
+      modal.hidden = false;
+      requestAnimationFrame(function () { modal.classList.add("is-open"); });
+      document.body.classList.add("visit-open");
+      var first = visitForm ? visitForm.querySelector("input:not([type=hidden])") : null;
+      if (first) { try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); } }
+    };
+
+    var closeModal = function () {
+      modal.classList.remove("is-open");
+      document.body.classList.remove("visit-open");
+      window.setTimeout(function () { modal.hidden = true; }, 180);
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) { lastFocus.focus(); } }
+    };
+
+    var openers = document.querySelectorAll("[data-open-visit]");
+    for (var o = 0; o < openers.length; o++) openers[o].addEventListener("click", openModal);
+
+    var closers = modal.querySelectorAll("[data-close-visit]");
+    for (var c = 0; c < closers.length; c++) closers[c].addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", function (e) {
+      if (modal.hidden) return;
+      if (e.key === "Escape") { closeModal(); return; }
+      if (e.key === "Tab" && dialog) {
+        var items = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([type=hidden]), select, textarea');
+        if (!items.length) return;
+        var firstItem = items[0];
+        var lastItem = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === firstItem) { e.preventDefault(); lastItem.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastItem) { e.preventDefault(); firstItem.focus(); }
+      }
+    });
+
+    if (visitForm) {
+      visitForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var form = this;
+        sendForm(form).then(function (sent) {
+          if (sent) { window.setTimeout(closeModal, 2600); }
+        });
+      });
+    }
   }
 
   /* result CTA는 도입기업 탭으로 */

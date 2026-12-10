@@ -521,3 +521,44 @@ html.js .section-head.reveal.is-in > *{opacity:1;transform:none}
   .site-footer{padding:48px 0 28px}
 }
 .card__body p b{color:var(--ink);font-weight:700}
+
+/* 2026-12-10 — 상단 「무료 진단 방문 신청」 버튼과 신청 모달 (수도권 한정) */
+.nav .btn-sm--visit{background:linear-gradient(135deg,#ffc043,#ff8a00);color:#10203a;font-weight:800;box-shadow:0 8px 20px rgba(255,138,0,.30);white-space:nowrap}
+.nav .btn-sm--visit:hover{background:linear-gradient(135deg,#ffcf70,#ff9a1f);color:#10203a;box-shadow:0 10px 24px rgba(255,138,0,.36)}
+.site-header.on-hero .nav .btn-sm--visit{background:linear-gradient(135deg,#ffc043,#ff8a00);color:#10203a}
+.site-header.on-hero .nav .btn-sm--visit:hover{background:linear-gradient(135deg,#ffd06a,#ff9c26);color:#10203a}
+.hero__visit{display:inline-flex;flex-direction:column;align-items:flex-start;gap:7px}
+.btn--visit{background:linear-gradient(135deg,#ffc043,#ff8a00);color:#10203a;font-weight:800;box-shadow:0 16px 34px rgba(255,138,0,.34)}
+.btn--visit:hover{background:linear-gradient(135deg,#ffd06a,#ff9c26);color:#10203a;box-shadow:0 18px 40px rgba(255,138,0,.40)}
+.hero__visit-note{font-size:13.5px;font-weight:700;color:#ffd9a1;letter-spacing:0;padding-left:2px}
+@media (prefers-reduced-motion:no-preference){.btn--visit{animation:visitGlow 2.8s ease-in-out infinite}}
+@keyframes visitGlow{0%,100%{box-shadow:0 16px 34px rgba(255,138,0,.34)}50%{box-shadow:0 18px 44px rgba(255,138,0,.52)}}
+@media (max-width:640px){.hero__cta .hero__visit{width:100%}.hero__visit .btn{width:100%}}
+
+.visit-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(24px,6vh) 16px 32px}
+.visit-modal[hidden]{display:none}
+.visit-modal__backdrop{position:fixed;inset:0;background:rgba(8,18,34,.62);backdrop-filter:blur(3px);opacity:0;transition:opacity .18s ease}
+.visit-modal.is-open .visit-modal__backdrop{opacity:1}
+.visit-modal__dialog{position:relative;z-index:1;width:min(560px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(8,18,34,.38);transform:translateY(12px);opacity:0;transition:transform .2s ease,opacity .2s ease;max-height:none}
+.visit-modal.is-open .visit-modal__dialog{transform:none;opacity:1}
+.visit-modal__close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#f1f5fb;color:#33425a;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit;transition:background .15s ease}
+.visit-modal__close:hover{background:#e3ebf7}
+.visit-modal__head{padding:28px 28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.visit-modal__kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:#b45309;text-transform:uppercase}
+.visit-modal__title{margin:0;font-size:clamp(22px,3.4vw,26px);font-weight:800;letter-spacing:-.035em;color:#0f172a}
+.visit-modal__limit{display:inline-block;font-size:14px;font-weight:800;color:#b45309;background:#fff4e0;border:1px solid #ffd9a1;border-radius:999px;padding:5px 13px}
+.visit-modal__sub{margin:4px 0 0;font-size:15px;line-height:1.68;color:#4b5b72;word-break:keep-all}
+.visit-form{padding:22px 28px 28px}
+.visit-form .form-grid{gap:16px 18px}
+.visit-form .form-foot{margin-top:20px}
+.visit-form .form-note{font-size:14px;margin-top:14px}
+.visit-form .form-note a{color:var(--accent);font-weight:700}
+@media (max-width:560px){
+  .visit-modal{padding:12px 12px 20px;align-items:flex-start}
+  .visit-modal__dialog{border-radius:18px}
+  .visit-modal__head{padding:24px 20px 0}
+  .visit-form{padding:18px 20px 22px}
+  .visit-form .form-grid{grid-template-columns:1fr}
+  .visit-modal__title{font-size:22px}
+}
+body.visit-open{overflow:hidden}

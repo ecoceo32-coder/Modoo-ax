@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203zk">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210a">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
@@ -162,7 +162,7 @@
       <a href="#steps">진행 방식</a>
       <a href="#programs">지원사업</a>
       <a href="#faq">FAQ</a>
-      <a class="btn-sm" href="#apply">무료 진단 신청</a>
+      <a class="btn-sm btn-sm--visit" href="#apply" data-open-visit>무료 진단 방문 신청</a>
     </nav>
   </div>
 </header>
@@ -188,6 +188,10 @@
           <span class="badge">성공보수·리베이트 0원</span>
         </div>
         <div class="hero__cta hero-in" style="--hero-i:5">
+          <span class="hero__visit">
+            <button class="btn btn--visit" type="button" data-open-visit>무료 진단 방문 신청</button>
+            <span class="hero__visit-note">(단, 수도권에 한함)</span>
+          </span>
           <a class="btn btn--primary" href="#diagnosis">30초 자가진단 시작</a>
           <a class="btn btn--ghost" href="#areas">할 수 있는 일 보기</a>
         </div>
@@ -891,7 +895,7 @@
         </div>
 
         <!-- 도입기업 -->
-        <form class="panel is-on" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" action="https://formsubmit.co/ajax/ecoceo32@gmail.com" method="POST" data-kind="도입기업 진단 신청">
+        <form class="panel is-on" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" action="https://formspree.io/f/xljngvgw" method="POST" data-kind="도입기업 진단 신청">
           <div class="form-grid">
             <div class="field"><label for="d-company">회사명 <span class="req">*</span></label><input id="d-company" name="회사명" type="text" required placeholder="예: (주)한빛정밀"></div>
             <div class="field"><label for="d-name">담당자명 <span class="req">*</span></label><input id="d-name" name="담당자명" type="text" required placeholder="성함과 직함"></div>
@@ -924,10 +928,8 @@
               <label class="consent" for="d-consent"><input id="d-consent" type="checkbox" required> <span>상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일) 수집·이용에 동의합니다. 수집 항목과 보관 기간은 <a href="privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있으며, 상담 목적으로만 사용하고 제3자에게 제공하지 않습니다.</span></label>
             </div>
           </div>
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="[모두의 제조 AX] 도입기업 무료 진단 신청">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
           <div class="form-foot">
             <button class="btn btn--dark btn--wide" type="submit">무료 진단 신청하기</button>
           </div>
@@ -936,7 +938,7 @@
         </form>
 
         <!-- 장비 파트너 -->
-        <form class="panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" action="https://formsubmit.co/ajax/ecoceo32@gmail.com" method="POST" data-kind="장비 파트너 등록">
+        <form class="panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" action="https://formspree.io/f/moewjbjr" method="POST" data-kind="장비 파트너 등록">
           <div class="form-grid">
             <div class="field"><label for="p-company">회사명 <span class="req">*</span></label><input id="p-company" name="회사명" type="text" required placeholder="예: (주)비전에이아이"></div>
             <div class="field"><label for="p-name">담당자명 <span class="req">*</span></label><input id="p-name" name="담당자명" type="text" required placeholder="성함과 직함"></div>
@@ -959,10 +961,8 @@
               <label class="consent" for="p-consent"><input id="p-consent" type="checkbox" required> <span>파트너 검토를 위한 개인정보(회사명, 담당자명, 연락처, 이메일) 수집·이용에 동의합니다. 수집 항목과 보관 기간은 <a href="privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있으며, 검토 목적으로만 사용하고 제3자에게 제공하지 않습니다.</span></label>
             </div>
           </div>
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="[모두의 제조 AX] 장비 파트너 등록 신청">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
           <div class="form-foot">
             <button class="btn btn--dark btn--wide" type="submit">파트너 등록 신청하기</button>
           </div>
@@ -997,7 +997,7 @@
         <ul>
           <li><a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></li>
           <li><a href="tel:+821033064218">010-3306-4218</a></li>
-          <li><a href="#apply">무료 진단 신청</a></li>
+          <li><a href="#apply" data-open-visit>무료 진단 방문 신청</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ul>
       </div>
@@ -1010,6 +1010,40 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261203j" defer></script>
+<!-- 무료 진단 방문 신청 모달 (2026-12-10, 수도권 한정) -->
+<div class="visit-modal" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle" hidden>
+  <div class="visit-modal__backdrop" data-close-visit></div>
+  <div class="visit-modal__dialog">
+    <button class="visit-modal__close" type="button" aria-label="닫기" data-close-visit><span aria-hidden="true">×</span></button>
+    <div class="visit-modal__head">
+      <span class="visit-modal__kicker">현장 방문 무료 진단</span>
+      <h2 class="visit-modal__title" id="visitTitle">무료 진단 방문 신청</h2>
+      <span class="visit-modal__limit">(단, 수도권에 한함)</span>
+      <p class="visit-modal__sub">30년 IT 개발자와 삼성전자 제조 혁신 출신 전문가가 직접 공장·물류센터를 방문해 지금 할 일과 지원사업 후보를 정리해 드립니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.</p>
+    </div>
+    <form class="visit-form" id="visitForm" action="https://formspree.io/f/xqpbejel" method="POST" data-kind="무료 진단 방문 신청">
+      <div class="form-grid">
+        <div class="field field--full"><label for="v-company">회사명 <span class="req">*</span></label><input id="v-company" name="회사명" type="text" required placeholder="예: (주)한빛정밀" autocomplete="organization"></div>
+        <div class="field"><label for="v-name">신청자 <span class="req">*</span></label><input id="v-name" name="신청자" type="text" required placeholder="성함" autocomplete="name"></div>
+        <div class="field"><label for="v-phone">전번 <span class="req">*</span></label><input id="v-phone" name="전번" type="tel" required placeholder="010-0000-0000" autocomplete="tel"></div>
+        <div class="field field--full"><label for="v-email">이메일 <span class="req">*</span></label><input id="v-email" name="이메일" type="email" required placeholder="name@company.co.kr" autocomplete="email"></div>
+        <div class="field field--full">
+          <label class="consent" for="v-consent"><input id="v-consent" type="checkbox" required> <span>상담을 위한 개인정보(회사명, 신청자, 전번, 이메일) 수집·이용에 동의합니다. 자세한 내용은 <a href="privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있습니다.</span></label>
+        </div>
+      </div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="[모두의 제조 AX] 무료 진단 방문 신청 (수도권)">
+      <input type="hidden" name="신청구분" value="무료 진단 방문 신청 (수도권 한정)">
+      <input type="hidden" name="신청경로" value="" data-page-field>
+      <div class="form-foot">
+        <button class="btn btn--visit btn--wide" type="submit">무료 진단 방문 신청하기</button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">방문 진단은 수도권(서울·경기·인천)에 한하며, 상담과 방문 진단은 비용이 없습니다. 급하시면 <a href="tel:+821033064218">010-3306-4218</a>로 전화 주셔도 됩니다.</p>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/main.js?v=20261210a" defer></script>
 </body>
 </html>
