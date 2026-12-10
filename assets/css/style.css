@@ -562,3 +562,12 @@ html.js .section-head.reveal.is-in > *{opacity:1;transform:none}
   .visit-modal__title{font-size:22px}
 }
 body.visit-open{overflow:hidden}
+
+/* 상단 CTA 정렬 — 방문 신청을 한 줄에 단독으로, 보조 단추 두 개는 그 아래 (2026-12-10) */
+.hero__cta{row-gap:14px}
+.hero__visit{flex:0 0 100%}
+.hero__cta-secondary{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (max-width:640px){
+  .hero__cta-secondary{display:flex;flex-direction:column;width:100%;gap:12px}
+  .hero__cta-secondary .btn{width:100%}
+}
