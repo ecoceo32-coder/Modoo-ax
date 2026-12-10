@@ -241,11 +241,37 @@
   }
 
   /* forms — Formspree AJAX (2026-12-10 · FormSubmit Cloudflare 장애로 교체) */
+
+  /* 접수 알림 메일 제목 — 건마다 회사명·신청자를 붙여 같은 제목이 한 스레드로 뭉치지 않게 한다(2026-12-10).
+     no-JS 제출을 위해 폼의 숨은 _subject 값은 그대로 두고, 보낼 때만 제목을 바꾼다. */
+  function fieldText(data, names) {
+    for (var i = 0; i < names.length; i++) {
+      var value = data.get(names[i]);
+      if (value == null || typeof value !== "string") continue;
+      value = value.replace(/\s+/g, " ").trim();
+      if (value) return value;
+    }
+    return "";
+  }
+  function subjectFor(form, data) {
+    var hidden = form.querySelector('input[name="_subject"]');
+    var base = hidden && typeof hidden.value === "string" ? hidden.value.replace(/\s+/g, " ").trim() : "";
+    if (!base) return "";
+    var company = fieldText(data, ["회사명"]);
+    var person = fieldText(data, ["신청자", "담당자명"]);
+    var who = company && person ? company + "(" + person + ")" : (company || person);
+    var subject = who ? base + " - " + who : base;
+    return subject.length > 150 ? subject.slice(0, 150) : subject;
+  }
+
   function sendForm(form) {
     var status = form.querySelector(".form-status");
     var btn = form.querySelector('button[type="submit"]');
     var label = btn ? btn.textContent : "";
     var endpoint = form.getAttribute("action") || "";
+    var payload = new FormData(form);
+    var subject = subjectFor(form, payload);
+    if (subject) payload.set("_subject", subject);
 
     if (status) { status.textContent = "보내는 중입니다."; status.className = "form-status"; }
     if (btn) { btn.disabled = true; btn.textContent = "전송 중"; }
@@ -253,7 +279,7 @@
     return fetch(endpoint, {
       method: "POST",
       headers: { Accept: "application/json" },
-      body: new FormData(form)
+      body: payload
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok, json: json }; });
