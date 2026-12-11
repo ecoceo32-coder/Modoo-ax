@@ -395,6 +395,8 @@ tbody tr:nth-child(even){background:#fafcfe}
 
 /* faq */
 .faq{max-width:900px;margin-top:44px}
+.faq--more{margin-top:34px;border-top:1px solid var(--line);padding-top:34px}
+.faq__sub{font-size:15px;font-weight:800;letter-spacing:.01em;color:var(--accent);margin-bottom:4px}
 details{border-bottom:1px solid var(--line);background:#fff}
 details summary{list-style:none;cursor:pointer;padding:22px 46px 22px 0;font-size:19px;font-weight:700;color:var(--navy);position:relative;letter-spacing:-.025em;line-height:1.5}
 details summary::-webkit-details-marker{display:none}
