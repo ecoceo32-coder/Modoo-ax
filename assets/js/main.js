@@ -452,8 +452,9 @@
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
   document.body.appendChild(toTop);
   // 머리글 로고를 누르면 맨 위로(주소에 #top 을 남기지 않는다).
+  // 블로그처럼 로고가 다른 문서(/)를 가리키는 쪽은 그냥 그 링크로 간다(2026-12-13).
   var brandLink = document.querySelector(".site-header .brand");
-  if (brandLink) brandLink.addEventListener("click", function (ev) {
+  if (brandLink && brandLink.getAttribute("href") === "#top") brandLink.addEventListener("click", function (ev) {
     ev.preventDefault();
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });

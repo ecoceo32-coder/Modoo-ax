@@ -13,6 +13,20 @@
     <image:image><image:loc>https://modooax.com/assets/img/academy-seminar.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://modooax.com/blog/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-hero.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://modooax.com/blog/smart-factory-2027-guide.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-hero.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://modooax.com/privacy/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
