@@ -136,7 +136,7 @@
 .blog-note ul{margin-top:12px;display:grid;gap:8px}
 .blog-note li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.72;color:var(--muted)}
 .blog-note li::before{content:"";position:absolute;left:2px;top:.74em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.blog-bottom{padding:8px 0 88px}
+.blog-bottom{margin:32px 0 88px}
 
 @media (max-width:640px){
   .post-hero{padding:36px 0 28px}
