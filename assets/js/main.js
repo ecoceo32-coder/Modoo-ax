@@ -303,7 +303,10 @@
       })
       .catch(function () {
         if (status) {
-          status.innerHTML = "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내주시거나 010-3306-4218 로 연락 주세요.";
+          // 블로그처럼 전화번호를 싣지 않는 페이지는 data-fallback="email" 로 메일만 안내한다(2026-12-13).
+          status.innerHTML = form.getAttribute("data-fallback") === "email"
+            ? "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내 주세요."
+            : "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내주시거나 010-3306-4218 로 연락 주세요.";
           status.className = "form-status err";
         }
         return false;
