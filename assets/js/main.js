@@ -268,24 +268,15 @@
     var status = form.querySelector(".form-status");
     var btn = form.querySelector('button[type="submit"]');
     var label = btn ? btn.textContent : "";
-    var endpoint = form.getAttribute("action") || "";
-    var payload = new FormData(form);
-    var subject = subjectFor(form, payload);
-    if (subject) payload.set("_subject", subject);
+    // 접수는 모든 홈페이지 공용 Google Apps Script 웹앱(assets/js/intake.js)으로 보낸다
+    var formName = form.getAttribute("data-kind") || "무료 진단 신청";
 
     if (status) { status.textContent = "보내는 중입니다."; status.className = "form-status"; }
     if (btn) { btn.disabled = true; btn.textContent = "전송 중"; }
 
-    return fetch(endpoint, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: payload
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok, json: json }; });
-      })
+    return Intake.sendForm("modooax", formName, form)
       .then(function (r) {
-        if (r.ok) {
+        if (r) {
           if (status) {
             status.textContent = form.getAttribute("data-success") || "신청이 접수되었습니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.";
             status.className = "form-status ok";
@@ -295,11 +286,7 @@
           if (form.id === "panel-demo" && summary) summary.value = "";
           return true;
         }
-        var message = "";
-        if (r.json && r.json.errors && r.json.errors.length) {
-          message = r.json.errors.map(function (e) { return e.message; }).join(" ");
-        }
-        throw new Error(message || "failed");
+        throw new Error("failed");
       })
       .catch(function () {
         if (status) {

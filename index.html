@@ -1273,7 +1273,9 @@
         </div>
 
         <!-- 도입기업 -->
-        <form class="panel is-on" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" action="https://formspree.io/f/xljngvgw" method="POST" data-kind="도입기업 진단 신청">
+        <form class="panel is-on" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" action="https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec" method="POST" data-kind="도입기업 진단 신청">
+          <input type="hidden" name="site" value="modooax">
+          <input type="hidden" name="form" value="도입기업 진단 신청">
           <div class="form-grid">
             <div class="field"><label for="d-company">회사명 <span class="req">*</span></label><input id="d-company" name="회사명" type="text" required placeholder="예: (주)한빛정밀"></div>
             <div class="field"><label for="d-name">담당자명 <span class="req">*</span></label><input id="d-name" name="담당자명" type="text" required placeholder="성함과 직함"></div>
@@ -1317,7 +1319,9 @@
         </form>
 
         <!-- 장비 파트너 -->
-        <form class="panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" action="https://formspree.io/f/moewjbjr" method="POST" data-kind="장비 파트너 등록">
+        <form class="panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" action="https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec" method="POST" data-kind="장비 파트너 등록">
+          <input type="hidden" name="site" value="modooax">
+          <input type="hidden" name="form" value="장비 파트너 등록">
           <div class="form-grid">
             <div class="field"><label for="p-company">회사명 <span class="req">*</span></label><input id="p-company" name="회사명" type="text" required placeholder="예: (주)비전에이아이"></div>
             <div class="field"><label for="p-name">담당자명 <span class="req">*</span></label><input id="p-name" name="담당자명" type="text" required placeholder="성함과 직함"></div>
@@ -1402,7 +1406,9 @@
       <span class="visit-modal__limit">(단, 수도권에 한함)</span>
       <p class="visit-modal__sub">30년 IT 개발자와 삼성전자 제조 혁신 출신 전문가가 직접 공장·물류센터를 방문해 지금 할 일과 지원사업 후보를 정리해 드립니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.</p>
     </div>
-    <form class="visit-form" id="visitForm" action="https://formspree.io/f/xqpbejel" method="POST" data-kind="무료 진단 방문 신청">
+    <form class="visit-form" id="visitForm" action="https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec" method="POST" data-kind="무료 진단 방문 신청">
+          <input type="hidden" name="site" value="modooax">
+          <input type="hidden" name="form" value="무료 진단 방문 신청">
       <div class="form-grid">
         <div class="field field--full"><label for="v-company">회사명 <span class="req">*</span></label><input id="v-company" name="회사명" type="text" required placeholder="예: (주)한빛정밀" autocomplete="organization"></div>
         <div class="field"><label for="v-name">신청자 <span class="req">*</span></label><input id="v-name" name="신청자" type="text" required placeholder="성함" autocomplete="name"></div>
@@ -1425,6 +1431,7 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=20261210c" defer></script>
+<script src="assets/js/intake.js?v=20261214a" defer></script>
+<script src="assets/js/main.js?v=20261214a" defer></script>
 </body>
 </html>
