@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시스템은 깔았는데 왜 다시 엑셀로 돌아가나 — 중소 제조기업 AX가 6개월 만에 멈추는 5가지 이유 | 모두의 제조 AX</title>
+<meta name="description" content="MES와 AI 검사를 도입해도 6개월이면 현장이 원래 방식으로 돌아갑니다. 원인은 기술이 아니라 범위, 입력 부담, 기준정보, 성공 기준, 인수인계입니다. 멈추는 5가지 패턴과 첫 90일 계획, 공정 선정표, 패키지·자체 개발 비교, 투자 회수 계산법을 정리했습니다.">
+<meta name="keywords" content="제조 AX 실패, MES 도입 실패, 스마트공장 실패 사례, 중소기업 MES, 제조 AI 도입, 기준정보 BOM, 공정 선정, 제조 ROI 계산, 모두의 제조 AX">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://modooax.com/blog/ax-failure-5-patterns.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="모두의 제조 AX">
+<meta property="og:title" content="시스템은 깔았는데 왜 다시 엑셀로 돌아가나 — 중소 제조기업 AX가 6개월 만에 멈추는 5가지 이유">
+<meta property="og:description" content="도입 실패의 원인은 대개 기술이 아니라 범위와 기준정보, 성공 기준입니다. 멈추는 5가지 패턴과 첫 90일 계획, 공정 선정표, 투자 회수 계산법을 정리했습니다.">
+<meta property="og:url" content="https://modooax.com/blog/ax-failure-5-patterns.html">
+<meta property="og:image" content="https://modooax.com/assets/img/blog/ax-failure-patterns-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16T09:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T09:30:00+09:00">
+<meta property="article:section" content="제조 AX 실행">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시스템은 깔았는데 왜 다시 엑셀로 돌아가나 — AX가 6개월 만에 멈추는 5가지 이유">
+<meta name="twitter:description" content="범위, 입력 부담, 기준정보, 성공 기준, 인수인계. 멈추는 5가지 패턴과 첫 90일 계획.">
+<meta name="twitter:image" content="https://modooax.com/assets/img/blog/ax-failure-patterns-og.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/img/logo-symbol.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213c">
+<link rel="stylesheet" href="/assets/css/blog.css?v=20261213d">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://modooax.com/blog/ax-failure-5-patterns.html#article",
+      "headline": "시스템은 깔았는데 왜 다시 엑셀로 돌아가나 — 중소 제조기업 AX가 6개월 만에 멈추는 5가지 이유",
+      "description": "MES와 AI 검사를 도입해도 6개월이면 현장이 원래 방식으로 돌아가는 이유를 범위, 입력 부담, 기준정보, 성공 기준, 인수인계 다섯 가지 패턴으로 정리하고, 공정 선정표와 첫 90일 계획, 패키지·자체 개발 비교, 투자 회수 계산법을 제시한 실행 가이드입니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://modooax.com/assets/img/blog/ax-failure-patterns-og.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-16T09:30:00+09:00",
+      "dateModified": "2026-12-16T09:30:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "제조 AX 실행",
+      "keywords": "제조 AX 실패, MES 도입 실패, 스마트공장 실패, 기준정보 BOM, 제조 AI 도입, 공정 선정, 제조 ROI",
+      "author": {
+        "@type": "Organization",
+        "name": "(주)에이비비",
+        "alternateName": "(주)ABB",
+        "url": "https://modooax.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "(주)에이비비",
+        "alternateName": "(주)ABB",
+        "url": "https://modooax.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://modooax.com/assets/img/logo-word.svg",
+          "width": 272,
+          "height": 44
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://modooax.com/blog/ax-failure-5-patterns.html"
+      },
+      "isPartOf": {
+        "@id": "https://modooax.com/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "중소 제조기업 AX 전환"
+        },
+        {
+          "@type": "Thing",
+          "name": "MES 도입"
+        },
+        {
+          "@type": "Thing",
+          "name": "제조 기준정보"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://modooax.com/blog/ax-failure-5-patterns.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "MES를 도입하면 불량률이 바로 떨어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. MES는 생산 실적과 검사 결과를 기록하는 시스템이고, 불량을 줄이는 것은 그 기록으로 원인을 찾아 공정 조건을 바꾸는 일입니다. 기록이 쌓이는 데 시간이 걸리고, 바꾼 조건이 효과가 있는지 비교할 기간도 필요합니다. 도입 계약서에 불량률 개선 수치를 약속하는 업체가 있다면, 그 수치의 측정 방법과 측정 기간을 함께 적으라고 요구하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "현장 직원들이 시스템을 안 쓰려고 하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대개 게을러서가 아니라 일이 두 번이 되기 때문입니다. 종이 작업일보를 쓰면서 시스템에도 같은 내용을 입력하게 하면 반드시 한쪽이 비게 됩니다. 첫 단계에서는 시스템 입력이 종이를 대체하도록 기존 서식을 없애고, 입력 항목을 지금 쓰는 서식보다 줄이는 것이 순서입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "작은 공장도 MES가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "항상 필요한 것은 아닙니다. 품목 수가 적고 공정이 단순하며 수주와 재고를 대표가 머릿속으로 관리할 수 있는 규모라면, MES보다 검사 기록과 불량 이력, 설비 고장 이력을 남기는 작은 도구가 먼저입니다. 판단 기준은 사람이 기억으로 관리하는 항목이 몇 개인지입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MES 구축 기간은 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 공정, 한 라인 범위라면 현장 조사와 기준정보 정리에 2~4주, 구축과 시험 운영에 6~10주가량 걸리는 경우가 많습니다. 다만 기간을 늘리는 쪽은 대개 개발이 아니라 품목·BOM·공정 기준정보를 정리하는 시간과 현장 담당자의 검수 일정입니다. 계약 전에 이 두 가지 일정을 누가 언제 하는지 정해 두어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정부지원사업으로 MES를 구축할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능한 사업이 있습니다. 2027년 스마트공장 구축지원사업의 정부일반형과 제조AI특화가 대표적이며, 제조AI특화는 제조데이터 표준(AAS) 적용이 필수입니다. 접수 일정과 자부담, 공급기업 Pool 조건은 공고문 기준으로 다시 확인해야 합니다. 자세한 내용은 블로그의 2027년 스마트공장 구축지원사업 정리 글에서 확인하실 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://modooax.com/blog/ax-failure-5-patterns.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://modooax.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://modooax.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "중소 제조기업 AX가 6개월 만에 멈추는 5가지 이유"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<header class="site-header">
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="모두의 제조 AX 처음으로"><img class="brand__logo" src="/assets/img/logo-word.svg?v=20261203" alt="모두의 제조 AX" width="272" height="44"></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/#diagnosis">30초 자가진단</a>
+      <a href="/#areas">할 수 있는 일</a>
+      <a href="/#platform">시연</a>
+      <a href="/#steps">진행 방식</a>
+      <a href="/#programs">지원사업</a>
+      <a href="/blog/" aria-current="page">블로그</a>
+      <a class="btn-sm btn-sm--visit" href="/#apply" data-open-visit>무료 진단 방문 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="/blog/">블로그</a><span aria-hidden="true">/</span>제조 AX 실행</p>
+        <h1 class="post-title">시스템은 깔았는데 왜 다시 엑셀로 돌아가나 — 중소 제조기업 AX가 6개월 만에 멈추는 5가지 이유</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-16">2026년 12월 16일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)ABB 제조 AX 컨설팅팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure reveal reveal--zoom">
+        <img src="/assets/img/blog/ax-failure-patterns-hero.jpg" alt="밝은 제조 공장에서 작업복을 입은 작업자가 생산 현황 화면이 뜬 태블릿을 들고 서 있는 모습" width="1600" height="900" fetchpriority="high">
+        <figcaption>시스템이 현장에 남으려면 그 화면을 보는 사람의 하루가 가벼워져야 합니다. 사진은 모두의 제조 AX 시연 화면 구성 예시입니다.</figcaption>
+      </figure>
+
+      <div class="post-summary reveal">
+        <h2>3줄 요약</h2>
+        <ul>
+          <li>도입이 멈추는 이유는 대개 기술이 아니라 <b>범위·입력 부담·기준정보·성공 기준·인수인계</b> 다섯 가지입니다.</li>
+          <li>첫 구축은 <b>공정 하나, 측정 가능한 지표 하나</b>로 끝내야 합니다. 여러 공정을 한 번에 넓히면 검수도 성과 확인도 불가능해집니다.</li>
+          <li>투자 회수는 <b>줄어든 시간</b>이 아니라 <b>줄어든 손실(재작업·불량·정지)</b> 로 계산해야 숫자가 나옵니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">MES를 깔고 검사 자동화를 붙인 공장이 반년 뒤 다시 종이 작업일보와 개인 엑셀로 돌아가는 일은 흔합니다. 원인을 물으면 “현장이 안 따라준다”거나 “우리 공정은 원래 특수하다”는 말이 나오지만, 실제로 무너지는 지점은 다섯 군데로 거의 같습니다. 이 글은 그 다섯 패턴과, 처음 시작할 때 무엇을 먼저 정해야 하는지를 순서대로 정리합니다. 특정 솔루션이나 업체를 권하는 글이 아니라, 견적서와 계약서를 검토하는 자리에서 쓸 기준입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#why">왜 시스템을 들여도 6개월이면 원래대로 돌아가나요?</a></li>
+          <li><a href="#patterns">AX가 멈추는 5가지 패턴은 무엇인가요?</a></li>
+          <li><a href="#first">우리 공장은 어느 공정부터 시작해야 하나요?</a></li>
+          <li><a href="#ninety">첫 90일에는 무엇을 해야 하나요?</a></li>
+          <li><a href="#build">패키지와 자체 개발, 무엇을 골라야 하나요?</a></li>
+          <li><a href="#roi">투자 회수 기간은 어떻게 계산하나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="why">왜 시스템을 들여도 6개월이면 원래대로 돌아가나요?</h2>
+        <p>시스템은 사라지지 않습니다. 라이선스는 남아 있고 서버도 돌아갑니다. 사라지는 것은 <b>사람이 그 시스템을 여는 습관</b>입니다. 도입 초기에는 구축 업체가 옆에 있어서 입력이 되고 화면이 채워집니다. 업체가 손을 떼고 두세 달이 지나면 화면은 비고, 사람들은 손에 익은 종이와 엑셀로 돌아갑니다.</p>
+        <p>이때 흔히 “현장의 변화 저항”이라고 부르지만, 그 표현은 원인을 가립니다. 현장은 대체로 합리적으로 움직입니다. 새 화면이 자기 하루를 무겁게 만들면 쓰지 않고, 가볍게 만들면 씁니다. 그래서 확인할 질문은 “왜 안 쓰나”가 아니라 <b>“이 화면을 여는 순간 이 사람에게 무엇이 좋아지나”</b>입니다. 답이 “본사에서 보려고”라면 그 화면은 반년을 넘기기 어렵습니다.</p>
+        <div class="callout callout--info"><b>판단 기준 하나.</b> 도입 전에 “이 시스템을 쓰는 사람이 하루에 몇 번, 몇 초씩 덜 일하게 되는가”를 문장으로 쓸 수 있어야 합니다. 쓸 수 없으면 아직 범위가 정해지지 않은 것입니다.</div>
+
+        <h2 id="patterns">AX가 멈추는 5가지 패턴은 무엇인가요?</h2>
+        <p>실제로 멈추는 지점은 아래 다섯 가지로 정리됩니다. 다섯 중 둘 이상이 겹치면 첫 구축이 남지 않을 가능성이 큽니다.</p>
+
+        <h3>1. 범위를 한 번에 넓힌다</h3>
+        <p>수주부터 생산, 품질, 재고, 출하까지 한 번에 잡는 계획서가 그럴듯해 보입니다. 문제는 검수입니다. 범위가 넓으면 “다 됐다”와 “안 됐다”를 가르는 선이 흐려지고, 일부만 동작하는 상태로 마무리됩니다. 그러면 현장은 두 가지 일을 동시에 하게 됩니다. 시스템과 기존 방식이 함께 도는 순간, 사람은 둘 중 하나를 버리고 그 선택은 대개 시스템이 아닙니다.</p>
+        <p>첫 구축은 <b>공정 하나, 라인 하나, 제품군 하나</b>로 자릅니다. 자르는 기준은 “가장 급한 곳”이 아니라 “한 달 안에 결과를 볼 수 있는 곳”입니다.</p>
+
+        <h3>2. 입력하는 사람에게 이득이 없다</h3>
+        <p>가장 흔한 실패입니다. 종이 작업일보를 쓰면서 시스템에도 같은 내용을 넣게 하면, 입력은 야근이 되고 데이터는 비게 됩니다. 해결은 교육이 아니라 서식 폐기입니다. 첫 단계에서는 <b>시스템 입력이 기존 종이를 대체</b>하도록 만들고, 입력 항목을 지금 쓰는 서식보다 줄입니다. 지금 서식에 있는 칸을 그대로 옮겨 놓으면 아무도 쓰지 않습니다.</p>
+        <p>입력 부담을 줄이는 방법은 세 가지입니다. 이미 있는 데이터를 다시 받지 않기(설비 신호, 계량기, 바코드), 하루 한 번이면 되는 것을 실시간으로 요구하지 않기, 예외만 입력하게 하기(정상은 자동, 비정상만 사람이 표시).</p>
+
+        <h3>3. 기준정보가 정리되지 않았다</h3>
+        <p>품목 코드, BOM, 공정 순서, 설비 코드, 불량 유형. 이 다섯 가지가 사람마다 다르게 불리고 있으면, 어떤 시스템을 넣어도 집계가 맞지 않습니다. 같은 부품을 “A-12”, “A12”, “에이십이”로 부르는 공장에서 재고 화면은 영원히 틀립니다.</p>
+        <p>기준정보 정리는 개발이 아니라 <b>회의와 확인의 일</b>입니다. 그래서 견적서에 잘 안 들어가고, 일정에서 가장 먼저 밀립니다. 계약 전에 “품목 코드와 BOM 확정은 누가, 언제까지”를 문서로 정해야 합니다. 이 일을 구축 업체에 맡기면 매번 같은 질문을 받고 일정이 늘어납니다.</p>
+        <div class="callout"><b>확인 방법.</b> 우리 회사 품목 코드가 엑셀 파일 몇 개에 나뉘어 있는지 세어 보세요. 두 개 이상이면 첫 과제는 시스템이 아니라 코드 통합입니다.</div>
+
+        <h3>4. 성공 기준이 형용사다</h3>
+        <p>“편리하게”, “고도화”, “스마트하게”, “실시간으로 관리” 같은 표현은 계약서에 쓸 수 없습니다. 검수 자리에서 양쪽이 다르게 해석하고, 분쟁이 나면 시간이 아니라 신뢰가 먼저 상합니다.</p>
+        <p>성공 기준은 숫자와 확인 방법으로 씁니다. 예를 들어 “작업지시에서 생산실적 입력까지 화면 이동 3회 이내”, “검사 1건 기록에 걸리는 시간 40초 이내”, “일별 생산실적 집계를 다음 날 09시 이전에 자동 생성”처럼 씁니다. 숫자는 크게 잡지 않아도 됩니다. 중요한 것은 <b>측정 방법이 정해져 있는가</b>입니다.</p>
+
+        <h3>5. 만든 사람이 떠나면 아무도 못 고친다</h3>
+        <p>구축을 맡은 담당자가 이직하거나, 외주 업체와 관계가 끊기면 화면 하나를 고치는 데 몇 주가 걸립니다. 그러면 현장은 “고장 나면 못 쓰는 시스템”으로 기억하고 손을 뗍니다.</p>
+        <p>계약에 남겨야 할 것은 세 가지입니다. <b>화면과 데이터 구조 문서</b>, <b>설정 변경 권한</b>(간단한 항목 추가는 우리 회사에서 할 수 있는지), <b>인수인계 교육 시간과 대상자</b>입니다. 그리고 데이터와 소스의 소유권이 우리 회사에 있다는 조항을 확인합니다.</p>
+
+        <h2 id="first">우리 공장은 어느 공정부터 시작해야 하나요?</h2>
+        <p>첫 과제를 고를 때는 “가장 아픈 곳”보다 <b>측정이 되는 곳</b>을 먼저 봅니다. 아파도 숫자로 남지 않으면 성과를 증명할 수 없고, 증명되지 않은 첫 과제는 두 번째 예산을 받지 못합니다.</p>
+        <p>아래 표는 후보 공정을 같은 기준으로 놓고 비교하기 위한 틀입니다. 점수는 정답이 아니라 우리 공장 기준으로 매기는 것이고, 네 항목 가운데 하나라도 0점이면 첫 과제에서 빼는 편이 안전합니다.</p>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="hp">제조 AX 첫 과제 후보를 비교하는 네 가지 기준</caption>
+            <thead>
+              <tr><th scope="col">기준</th><th scope="col">무엇을 보나</th><th scope="col">0점 (첫 과제로 부적합)</th><th scope="col">3점 (첫 과제로 적합)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="기준">측정 가능성</td>
+                <td data-label="무엇을 보나">개선 전후를 숫자로 비교할 수 있는가</td>
+                <td data-label="0점">불량 원인 기록이 없어 비교 기준이 없음</td>
+                <td data-label="0점">검사 건수·소요 시간·불량 수량이 이미 집계되고 있음</td>
+              </tr>
+              <tr>
+                <td data-label="기준">반복성</td>
+                <td data-label="무엇을 보나">같은 작업이 하루에 몇 번 반복되는가</td>
+                <td data-label="0점">월 1~2회, 수주마다 방식이 다름</td>
+                <td data-label="0점">교대조마다 같은 순서로 반복되고 표준이 있음</td>
+              </tr>
+              <tr>
+                <td data-label="기준">데이터 준비도</td>
+                <td data-label="무엇을 보나">설비 신호·검사 결과·작업 기록이 남는가</td>
+                <td data-label="0점">작업자 기억과 종이에만 존재</td>
+                <td data-label="0점">설비에서 값이 나오거나 검사 기록이 파일로 남음</td>
+              </tr>
+              <tr>
+                <td data-label="기준">범위 통제</td>
+                <td data-label="무엇을 보나">한 라인·한 제품군으로 잘라낼 수 있는가</td>
+                <td data-label="0점">전 공정과 전 제품이 함께 얽혀 있음</td>
+                <td data-label="0점">대표 제품 한두 개로 시험할 수 있음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">이 표는 판단 도구이며 업계 평균 수치가 아닙니다. 같은 공정이라도 공장마다 점수가 다르게 나오는 것이 정상입니다.</p>
+
+        <h3>후보별로 이렇게 갈립니다</h3>
+        <p>현장에서 자주 나오는 네 후보를 같은 기준으로 놓으면 대개 이렇게 정리됩니다. 어느 쪽이 옳다는 뜻이 아니라, 첫 과제로 남길 수 있는지의 문제입니다.</p>
+        <ul>
+          <li><b>비전 AI 외관 검사</b> — 검사 시간과 검출 건수가 이미 기록되고, 불량 사진이 쌓여 있다면 측정이 쉽습니다. 반대로 불량 기준이 작업자마다 다르면 첫 과제가 아니라 <b>불량 기준 정의</b>가 먼저입니다.</li>
+          <li><b>설비 예지보전</b> — 설비 신호를 뽑을 수 있고 고장 이력이 남아 있으면 강력합니다. 신호가 없고 고장 기록이 구두로만 남아 있다면 데이터 수집 단계부터 시작해야 하므로 기간이 길어집니다.</li>
+          <li><b>수주·출하 자동화</b> — 주문이 카카오톡·메일·전화로 흩어져 있다면 입력 시간이 그대로 보입니다. 다만 품목 코드가 정리되지 않았다면 자동 분류가 엉뚱한 품목으로 붙습니다.</li>
+          <li><b>생산계획·원가</b> — 효과는 크지만 기준정보와 실적 데이터가 먼저 갖춰져야 합니다. 첫 과제로 잡으면 앞 단계가 없어서 일정이 밀리는 경우가 많습니다.</li>
+        </ul>
+
+        <h2 id="ninety">첫 90일에는 무엇을 해야 하나요?</h2>
+        <p>90일은 개발 기간이 아니라 <b>결정 기간</b>입니다. 첫 30일에 정하지 못한 것은 60일째에 개발 일정을 잡아먹고, 90일째에는 검수 분쟁으로 남습니다.</p>
+
+        <ol class="dday">
+          <li>
+            <span class="dday__no">D-1~30</span>
+            <div>
+              <b>공정 하나와 지표 하나를 정합니다</b>
+              <p>후보 공정을 위의 네 기준으로 비교해 하나를 고르고, 개선 전후를 비교할 지표를 하나 정합니다. 지표는 지금 이미 집계되는 것이어야 합니다. 새 지표를 만들면 첫 측정값이 없어 비교가 안 됩니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dday__no">D-25~45</span>
+            <div>
+              <b>기준정보를 확정합니다</b>
+              <p>품목 코드, BOM, 공정 순서, 설비 코드, 불량 유형 다섯 가지를 한 파일로 모으고 담당자를 정합니다. 이 단계에서 나온 질문이 곧 요구사항입니다. 현장 담당자와 함께 확인하고, 확정된 파일에 날짜를 붙여 둡니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dday__no">D-40~50</span>
+            <div>
+              <b>업무 흐름을 화면 이전에 글로 그립니다</b>
+              <p>작업자가 아침에 무엇을 열고, 무엇을 찍고, 무엇을 마감하는지를 한 장으로 적습니다. 이 한 장에 없는 기능은 첫 구축에서 뺍니다. 기능 목록은 이 글보다 짧아야 정상입니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dday__no">D-50~80</span>
+            <div>
+              <b>한 라인에서 시험 운영합니다</b>
+              <p>대표 제품 한두 개로 실제 생산에 붙입니다. 이 기간에는 기존 서식을 없애고 시스템만 쓰게 합니다. 겹쳐 쓰게 하면 데이터가 비고, 나중에 무엇이 맞는지 알 수 없게 됩니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dday__no">D-80~90</span>
+            <div>
+              <b>숫자로 검수하고 다음 범위를 정합니다</b>
+              <p>시작 전에 정한 지표를 같은 방법으로 다시 측정합니다. 개선 폭이 작아도 방향이 맞으면 다음 라인으로 넓히고, 아니면 원인을 먼저 봅니다. 검수 결과와 다음 범위를 문서 한 장으로 남기면 두 번째 예산을 받기 쉬워집니다.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="callout"><b>90일 안에 끝나지 않는다면 범위가 큰 것입니다.</b> 기간이 늘어나는 이유의 대부분은 개발이 아니라 기준정보 정리와 검수 일정입니다. 둘 다 우리 회사 안에서 결정해야 하는 일이므로, 첫 30일에 결정권자를 정해 두어야 합니다.</div>
+
+        <h2 id="build">패키지와 자체 개발, 무엇을 골라야 하나요?</h2>
+        <p>“우리 공정은 특수해서 패키지로는 안 된다”는 말을 자주 듣습니다. 실제로 특수한 공정은 많지만, 특수하다는 이유로 처음부터 전부 만드는 선택은 유지비와 인수인계에서 손해를 보는 경우가 많습니다. 세 가지 선택지를 같은 기준으로 놓고 보면 이렇게 갈립니다.</p>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="hp">패키지 도입, 자체 개발, 하이브리드 방식 비교</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">패키지(SaaS·기성품)</th><th scope="col">자체 개발</th><th scope="col">하이브리드</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="구분">초기 비용</td>
+                <td data-label="패키지">낮음, 월 사용료 구조가 많음</td>
+                <td data-label="자체">높음, 요구사항에 비례</td>
+                <td data-label="하이브리드">중간, 표준은 사고 차이는 개발</td>
+              </tr>
+              <tr>
+                <td data-label="구분">첫 가동</td>
+                <td data-label="패키지">빠름. 설정만 하면 되는 범위가 있음</td>
+                <td data-label="자체">느림. 설계와 시험이 처음부터</td>
+                <td data-label="하이브리드">중간</td>
+              </tr>
+              <tr>
+                <td data-label="구분">현장 맞춤</td>
+                <td data-label="패키지">정해진 범위 안에서만 가능</td>
+                <td data-label="자체">자유롭지만 그만큼 책임도 큼</td>
+                <td data-label="하이브리드">핵심 차이만 직접 만든다</td>
+              </tr>
+              <tr>
+                <td data-label="구분">변경 대응</td>
+                <td data-label="패키지">업체 일정에 따름</td>
+                <td data-label="자체">내부 역량에 달림</td>
+                <td data-label="하이브리드">설정은 내부, 구조 변경은 업체</td>
+              </tr>
+              <tr>
+                <td data-label="구분">유지보수</td>
+                <td data-label="패키지">월 비용으로 지속</td>
+                <td data-label="자체">사람이 있어야 유지</td>
+                <td data-label="하이브리드">역할 분담을 문서로 정함</td>
+              </tr>
+              <tr>
+                <td data-label="구분">가장 큰 위험</td>
+                <td data-label="패키지">데이터 이전·요금 인상 시 대안이 없음</td>
+                <td data-label="자체">만든 사람이 떠나면 멈춤</td>
+                <td data-label="하이브리드">경계가 흐려지면 책임도 흐려짐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">비용 수준은 제품과 범위에 따라 달라 일반화할 수 없습니다. 선택할 때는 금액보다 위험 항목을 먼저 비교하는 편이 낫습니다.</p>
+
+        <h3>견적서에서 확인할 다섯 줄</h3>
+        <ol>
+          <li><b>검수 기준</b> — 기능 목록이 아니라 “무엇이 되면 완료”인지 숫자로 적혀 있는가</li>
+          <li><b>데이터 이관</b> — 기존 엑셀과 설비 데이터를 누가 어떤 형식으로 옮기는가, 비용에 들어 있는가</li>
+          <li><b>권한과 소유</b> — 데이터와 화면 설정의 소유·변경 권한이 우리 회사에 있는가</li>
+          <li><b>유지보수 범위</b> — 장애 대응 시간, 변경 요청 처리 방식, 연 비용의 상한</li>
+          <li><b>교육과 인수인계</b> — 몇 시간, 누구에게, 어떤 문서로 남기는가</li>
+        </ol>
+        <p>다섯 줄 중 셋 이상이 비어 있으면, 금액이 낮아도 나중에 같은 돈을 다시 쓰게 됩니다.</p>
+
+        <h2 id="roi">투자 회수 기간은 어떻게 계산하나요?</h2>
+        <p>투자 회수는 “줄어든 시간 × 인건비”로만 계산하면 대개 숫자가 나오지 않습니다. 검사 인력 한 명의 시간을 20% 줄여도, 그 시간에 다른 일을 배치하지 않으면 회계상 절감은 0입니다. 제조 현장에서 실제로 회수되는 돈은 <b>손실이 줄어든 몫</b>입니다.</p>
+        <p>계산 틀은 세 항목입니다.</p>
+        <ul>
+          <li><b>줄어든 작업 시간</b> = 절감 시간 × 시간당 인건비 (단, 그 시간에 다른 일을 배치했을 때만 인정)</li>
+          <li><b>줄어든 재작업·불량</b> = 감소 수량 × (재작업 시간 + 폐기 원가 + 클레임 처리 비용)</li>
+          <li><b>줄어든 설비 정지</b> = 정지 시간 감소 × 시간당 생산 손실</li>
+        </ul>
+        <p>회수 기간은 <b>총투자비 ÷ 연간 절감액</b>입니다. 아래는 계산 방법을 보여 주기 위한 가정 예시이며, 실제 수치는 공장마다 다릅니다.</p>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="hp">투자 회수 계산 예시(가정): 작업 시간 절감만 넣은 경우와 손실 절감을 함께 넣은 경우</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">연간 금액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="항목">검사 작업 시간 절감</td>
+                <td data-label="계산">2명 × 1시간 × 22일 × 12개월 = 528시간 × 15,000원</td>
+                <td data-label="금액">약 792만 원</td>
+              </tr>
+              <tr>
+                <td data-label="항목">재작업·불량 감소</td>
+                <td data-label="계산">월 100시간 × 20,000원 × 12개월</td>
+                <td data-label="금액">약 2,400만 원</td>
+              </tr>
+              <tr>
+                <td data-label="항목">연간 절감 합계</td>
+                <td data-label="계산">792만 원 + 2,400만 원</td>
+                <td data-label="금액">약 3,192만 원</td>
+              </tr>
+              <tr>
+                <td data-label="항목">총투자비(가정)</td>
+                <td data-label="계산">구축 5,000만 원 + 연 유지 1,000만 원</td>
+                <td data-label="금액">6,000만 원</td>
+              </tr>
+              <tr>
+                <td data-label="항목">회수 기간</td>
+                <td data-label="계산">6,000만 원 ÷ 3,192만 원</td>
+                <td data-label="금액">약 1.9년</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 금액은 계산 방법을 설명하기 위한 가정입니다. 업계 평균이나 실제 고객사 실적이 아닙니다. 같은 식에 우리 공장의 실측 시간과 원가를 넣어 계산해야 합니다.</p>
+        <p>이 예시에서 봐야 할 것은 결론이 아니라 구조입니다. 작업 시간 절감만 넣으면 6,000만 원 ÷ 792만 원으로 회수에 7년이 넘게 걸립니다. 손실 항목을 넣어야 2년 안쪽이 됩니다. 그래서 첫 과제를 고를 때 <b>재작업과 불량이 기록되는 공정</b>을 우선하는 것입니다.</p>
+        <div class="callout callout--info"><b>숫자를 만들지 마세요.</b> 견적을 받을 때 업체가 제시하는 절감률은 대개 다른 공장의 사례입니다. 우리 공장의 최근 3개월 기록으로 같은 계산을 다시 해 보고, 그 값을 계약서의 성과 조건으로 쓰지 않는 것이 안전합니다.</div>
+
+        <h3>지원사업을 쓴다면 계산이 하나 더 붙습니다</h3>
+        <p>정부지원사업을 활용하면 총투자비에서 정부지원금을 빼고 자부담만으로 회수 기간을 계산합니다. 다만 사후관리 점검 기간이 길어지고, 성과지표를 협약서에 적어야 하므로 처음부터 측정 가능한 지표를 정해 두는 것이 유리합니다. 2027년 제조AI특화 과제는 제조데이터 표준(AAS) 적용이 필수라서, 기준정보 정리를 미리 해 두면 사업계획서 작성도 수월해집니다.</p>
+
+        <div class="post-cta">
+          <h2>우리 공장의 첫 과제 하나부터 정리해 드립니다</h2>
+          <p>지금 가장 급한 공정 하나와 최근 3개월 기록만 있으면, 후보 공정 비교와 예상 회수 기간, 지원사업 해당 여부를 정리해 드립니다. 상담과 방문 진단은 비용이 없습니다. 방문 진단은 수도권(서울·경기·인천)에 한합니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--visit" href="/#apply" data-open-visit>무료 진단 방문 신청</a>
+            <a class="btn post-cta__ghost" href="mailto:ecoceo32@gmail.com">이메일로 문의</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>MES를 도입하면 불량률이 바로 떨어지나요?</summary>
+            <div class="answer">아닙니다. MES는 생산 실적과 검사 결과를 기록하는 시스템이고, 불량을 줄이는 것은 그 기록으로 원인을 찾아 공정 조건을 바꾸는 일입니다. 기록이 쌓이는 데 시간이 걸리고, 바꾼 조건이 효과가 있는지 비교할 기간도 필요합니다. 도입 계약서에 불량률 개선 수치를 약속하는 업체가 있다면, <b>측정 방법과 측정 기간</b>을 함께 적으라고 요구하세요.</div>
+          </details>
+          <details>
+            <summary>현장 직원들이 시스템을 안 쓰려고 하면 어떻게 하나요?</summary>
+            <div class="answer">대개 게을러서가 아니라 <b>일이 두 번이 되기 때문</b>입니다. 종이 작업일보를 쓰면서 시스템에도 같은 내용을 입력하게 하면 반드시 한쪽이 비게 됩니다. 첫 단계에서는 시스템 입력이 종이를 대체하도록 기존 서식을 없애고, 입력 항목을 지금 쓰는 서식보다 줄이는 것이 순서입니다.</div>
+          </details>
+          <details>
+            <summary>작은 공장도 MES가 필요한가요?</summary>
+            <div class="answer">항상 필요한 것은 아닙니다. 품목 수가 적고 공정이 단순하며 수주와 재고를 대표가 직접 관리할 수 있는 규모라면, MES보다 <b>검사 기록과 불량 이력, 설비 고장 이력</b>을 남기는 작은 도구가 먼저입니다. 판단 기준은 사람이 기억으로 관리하는 항목이 몇 개인지입니다.</div>
+          </details>
+          <details>
+            <summary>MES 구축 기간은 얼마나 걸리나요?</summary>
+            <div class="answer">한 공정, 한 라인 범위라면 현장 조사와 기준정보 정리에 2~4주, 구축과 시험 운영에 6~10주가량 걸리는 경우가 많습니다. 다만 기간을 늘리는 쪽은 대개 개발이 아니라 <b>기준정보 정리와 검수 일정</b>입니다. 계약 전에 이 두 가지를 누가 언제 하는지 정해 두어야 합니다.</div>
+          </details>
+          <details>
+            <summary>정부지원사업으로 MES를 구축할 수 있나요?</summary>
+            <div class="answer">가능한 사업이 있습니다. 2027년 스마트공장 구축지원사업의 정부일반형과 제조AI특화가 대표적이며, 제조AI특화는 제조데이터 표준(AAS) 적용이 필수입니다. 접수 일정과 자부담, 공급기업 Pool 조건은 공고문 기준으로 다시 확인해야 합니다. <a href="/blog/smart-factory-2027-guide.html">2027년 스마트공장 구축지원사업 정리 글</a>에서 확인하실 수 있습니다.</div>
+          </details>
+        </div>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>중소벤처기업부 공고 제2026-637호 「2027년 스마트공장 구축지원사업 모집공고」의 제조AI특화 요건(제조데이터 표준 AAS 적용 필수) — <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085" target="_blank" rel="noopener">기업마당 공고 원문</a></li>
+          <li>(주)ABB 제조 AX 컨설팅팀의 현장 진단·구축 수행 기준. 고객사 사례와 실적 수치는 동의를 받은 것만 사용하며, 이 글에는 특정 고객사 수치를 쓰지 않았습니다.</li>
+        </ul>
+        <p style="margin-top:12px">표와 계산 예시의 금액은 이해를 돕기 위한 가정이며 업계 평균이나 실제 성과가 아닙니다. 지원사업 조건은 연도별 공고에 따라 달라지므로 신청 전 공고문 원문을 다시 확인하세요. 이 글은 2026년 12월 16일 기준입니다.</p>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="/blog/">블로그 목록으로</a>
+        <a href="/blog/smart-factory-2027-guide.html">2027년 스마트공장 지원사업 정리</a>
+      </nav>
+
+    </div>
+  </div>
+  <div class="post-end"></div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="brand"><img class="brand__logo" src="/assets/img/logo-word-white.svg?v=20261203" alt="모두의 제조 AX" width="272" height="44" loading="lazy"></p>
+        <p class="footer-desc">모두의 제조 AX는 제조·물류 현장의 AI 전환을 진단부터 시스템 구축, 교육, 홍보까지 수행합니다. 30년 IT 개발자와 삼성전자 제조 혁신 출신 전문가가 컨설팅합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h5>SERVICE</h5>
+        <ul>
+          <li><a href="/#diagnosis">30초 자가진단</a></li>
+          <li><a href="/#areas">할 수 있는 일</a></li>
+          <li><a href="/#platform">시연</a></li>
+          <li><a href="/#steps">5단계 진행 방식</a></li>
+          <li><a href="/#programs">정부지원사업</a></li>
+          <li><a href="/#academy">ABB 아카데미</a></li>
+          <li><a href="/blog/">블로그</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>CONTACT</h5>
+        <ul>
+          <li><a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></li>
+          <li><a href="/#apply" data-open-visit>무료 진단 방문 신청</a></li>
+          <li><a href="/#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비(ABB)</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층</p>
+      <p class="footer-legal">문의 <a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a> · <a href="/privacy/">개인정보처리방침</a></p>
+      <p>© 2026 (주)ABB. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="visit-modal" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle" hidden>
+  <div class="visit-modal__backdrop" data-close-visit></div>
+  <div class="visit-modal__dialog">
+    <button class="visit-modal__close" type="button" aria-label="닫기" data-close-visit><span aria-hidden="true">×</span></button>
+    <div class="visit-modal__head">
+      <span class="visit-modal__kicker">현장 방문 무료 진단</span>
+      <h2 class="visit-modal__title" id="visitTitle">무료 진단 방문 신청</h2>
+      <span class="visit-modal__limit">(단, 수도권에 한함)</span>
+      <p class="visit-modal__sub">30년 IT 개발자와 삼성전자 제조 혁신 출신 전문가가 직접 공장·물류센터를 방문해 지금 할 일과 지원사업 후보를 정리해 드립니다. 1영업일 안에 담당 컨설턴트가 연락드립니다.</p>
+    </div>
+    <form class="visit-form" id="visitForm" action="https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec" method="POST" data-kind="무료 진단 방문 신청" data-fallback="email">
+          <input type="hidden" name="site" value="modooax">
+          <input type="hidden" name="form" value="무료 진단 방문 신청">
+      <div class="form-grid">
+        <div class="field field--full"><label for="v-company">회사명 <span class="req">*</span></label><input id="v-company" name="회사명" type="text" required placeholder="예: (주)한빛정밀" autocomplete="organization"></div>
+        <div class="field"><label for="v-name">신청자 <span class="req">*</span></label><input id="v-name" name="신청자" type="text" required placeholder="성함" autocomplete="name"></div>
+        <div class="field"><label for="v-phone">전번 <span class="req">*</span></label><input id="v-phone" name="전번" type="tel" required placeholder="010-0000-0000" autocomplete="tel"></div>
+        <div class="field field--full"><label for="v-email">이메일 <span class="req">*</span></label><input id="v-email" name="email" type="email" required placeholder="name@company.co.kr" autocomplete="email"></div>
+        <div class="field field--full">
+          <label class="consent" for="v-consent"><input id="v-consent" type="checkbox" required> <span>상담을 위한 개인정보(회사명, 신청자, 전번, 이메일) 수집·이용에 동의합니다. 자세한 내용은 <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있습니다.</span></label>
+        </div>
+      </div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="[모두의 제조 AX] 무료 진단 방문 신청 (수도권)">
+      <input type="hidden" name="신청구분" value="무료 현장 방문 상담 (서울·경기·인천)">
+      <input type="hidden" name="신청경로" value="" data-page-field>
+      <div class="form-foot">
+        <button class="btn btn--visit btn--wide" type="submit">무료 진단 방문 신청하기</button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">방문 진단은 수도권(서울·경기·인천)에 한하며, 상담과 방문 진단은 비용이 없습니다.</p>
+    </form>
+  </div>
+</div>
+
+<script src="/assets/js/main.js?v=20261213e" defer></script>
+</body>
+</html>
