@@ -575,7 +575,4 @@ body.visit-open{overflow:hidden}
   .hero__cta-secondary .btn{width:100%}
 }
 
-/* 2026-12-23 — 새 로고(로열 블루+오렌지 포인트). 어두운 히어로 헤더·푸터에서는 흰 라운드 플레이트 위에 올린다 */
-.site-header.on-hero .brand{background:#fff;border-radius:12px;padding:5px 12px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.site-header.on-hero .brand__logo--white{left:12px;height:var(--logo-h);width:auto}
-.site-footer .brand__logo--plate{background:#fff;border-radius:12px;padding:8px 16px;height:calc(var(--logo-h) + 16px)}
+/* 2026-12-23 — 새 로고(로열 블루+오렌지 포인트). 어두운 히어로 헤더·푸터에서는 다크용 투명 로고(logo-word-darkbg.png)를 흰 박스 없이 바로 얹는다 */
