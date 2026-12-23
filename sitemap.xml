@@ -14,11 +14,19 @@
   </url>
   <url>
     <loc>https://modooax.com/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-types-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/vision-inspection-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/ax-failure-patterns-hero.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://modooax.com/blog/smart-factory-2027-types-priority.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-types-hero.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://modooax.com/blog/vision-inspection-checklist.html</loc>
