@@ -14,9 +14,10 @@
   </url>
   <url>
     <loc>https://modooax.com/blog/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-revised-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/ax-10x-shift-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-types-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/vision-inspection-hero.jpg</image:loc></image:image>
@@ -30,6 +31,13 @@
     <image:image><image:loc>https://modooax.com/assets/img/blog/ai-voucher-2027-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/data-voucher-2027-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://modooax.com/assets/img/blog/green-factory-2027-hero.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://modooax.com/blog/smart-factory-2027-revised-notice.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://modooax.com/assets/img/blog/smart-factory-2027-revised-hero.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://modooax.com/blog/manufacturing-ax-10x-shift-why-now.html</loc>
